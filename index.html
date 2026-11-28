@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dexnote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="auth" class="wrap">
+  <h1 class="logo">⚡ DEXNOTE</h1>
+  <p class="sub">Registro y análisis de entrenamiento de fuerza</p>
+  <div class="tabs"><button id="tLogin" class="on">Ingresar</button><button id="tReg">Registrarme</button></div>
+  <form id="fLogin" class="panel">
+    <label>Usuario<input id="lUser" autocomplete="username" required></label>
+    <label>Contraseña<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <button class="big" type="submit">Ingresar</button>
+    <p class="hint">Usuarios de prueba: demo / demo123 · franco, mateo, enrique / 1234</p>
+  </form>
+  <form id="fReg" class="panel hide">
+    <h3>Cuenta</h3>
+    <div class="grid2">
+      <label>Usuario<input id="rUser" autocomplete="username" required></label>
+      <label>Contraseña<input id="rPass" type="password" minlength="4" autocomplete="new-password" required></label>
+      <label>Nombre<input id="rNom" required></label>
+      <label>Apellido<input id="rApe" required></label>
+    </div>
+    <label>Fecha de nacimiento<input id="rNac" type="date" value="2000-01-01"></label>
+    <h3 class="or">Marcas máximas de una repetición (kg)</h3>
+    <div class="grid2">
+      <label>Snatch<input class="base" data-e="Snatch" type="number" step="0.5" min="0" value="60"></label>
+      <label>Clean & Jerk<input class="base" data-e="Clean & Jerk" type="number" step="0.5" min="0" value="80"></label>
+      <label>Back Squat<input class="base" data-e="Back Squat" type="number" step="0.5" min="0" value="100"></label>
+      <label>Front Squat<input class="base" data-e="Front Squat" type="number" step="0.5" min="0" value="90"></label>
+      <label>Bench Press<input class="base" data-e="Bench Press" type="number" step="0.5" min="0" value="80"></label>
+    </div>
+    <button class="big" type="submit">Crear cuenta</button>
+  </form>
+  <p id="aMsg" class="msg"></p>
+</div>
+
+<div id="app" class="hide">
+  <header class="top"><b>⚡ DEXNOTE</b><button id="salir" class="ghost">Salir</button></header>
+  <main>
+    <section id="v-dash"></section>
+    <section id="v-log" class="hide"></section>
+    <section id="v-hist" class="hide"></section>
+    <section id="v-ej" class="hide"></section>
+  </main>
+  <nav>
+    <button data-v="dash" class="on">▦<span>Inicio</span></button>
+    <button data-v="log">🏋<span>Log</span></button>
+    <button data-v="hist">↺<span>Historial</span></button>
+    <button data-v="ej">⚙<span>Ejercicios</span></button>
+  </nav>
+</div>
+<div id="modal" class="hide"></div>
+<script src="app.js"></script>
+</body>
+</html>
