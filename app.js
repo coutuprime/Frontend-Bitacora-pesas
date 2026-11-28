@@ -117,9 +117,14 @@ const stp = (k, l) => `<div class="stp"><span class="lbl">${l}</span><div><butto
 
 function rLog() {
   const t = esT(ejSel), u = t ? "seg" : "kg";
-  const grupos = [...SECS.map(s => [s.nombre, EJ.filter(e => e.seccion_id === s.id)]), ["Sin sección", EJ.filter(e => !SECS.find(s => s.id === e.seccion_id))]].filter(g => g[1].length);
+  const sid = e => (SECS.find(s => s.id === e.seccion_id) ? e.seccion_id : 0), sec = ejer(ejSel) ? sid(ejer(ejSel)) : 0;
+  const secs = [...SECS.filter(s => EJ.some(e => sid(e) === s.id)).map(s => [s.id, s.nombre])];
+  if (EJ.some(e => sid(e) === 0)) secs.push([0, "Sin sección"]);
+  const enSec = EJ.filter(e => sid(e) === sec);
   $("#v-log").innerHTML = `<h2 style="color:var(--cyl);margin-bottom:14px">Registrar entrenamiento</h2><div class="logg"><div class="card">
-    <label>Ejercicio<select id="sel">${grupos.map(g => `<optgroup label="${esc(g[0])}">${g[1].map(e => `<option ${e.nombre === ejSel ? "selected" : ""}>${esc(e.nombre)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+    <div style="display:grid;gap:12px">
+      <label>Sección<select id="selS">${secs.map(s => `<option value="${s[0]}" ${s[0] === sec ? "selected" : ""}>${esc(s[1])}</option>`).join("")}</select></label>
+      <label>Ejercicio<select id="sel">${enSec.map(e => `<option ${e.nombre === ejSel ? "selected" : ""}>${esc(e.nombre)}</option>`).join("")}</select></label></div>
     ${t ? `<p class="lbl" style="color:var(--sal);margin:10px 0 0">Ejercicio por tiempo</p>` : `<p class="lbl" style="color:var(--sal);margin:10px 0 0">Marca actual de 1 repetición: <span>${kg(base(ejSel))}</span> kg</p>`}
     <div class="pair"><div><span class="lbl">${t ? "Duración planificada" : "Carga planificada"} (${u})</span>${ctr("plan", "", t)}</div>
       <div><span class="lbl">${t ? "Duración real" : "Peso usado"} (${u})</span>${ctr("real", "r", t)}</div></div>
@@ -129,6 +134,7 @@ function rLog() {
     <button class="big sal" id="commit">Agregar al resumen</button></div>
     <div class="card"><h3 style="color:var(--cyl);font-size:.95rem">Resumen de sesión</h3><div id="recap" style="margin:14px 0"></div>
     <button class="big" id="fin" ${recap.length ? "" : "disabled"}>Finalizar y guardar sesión</button></div></div>`;
+  $("#selS").onchange = e => { ejSel = EJ.find(x => sid(x) === +e.target.value)?.nombre || ejSel; resetVals(); rLog(); };
   $("#sel").onchange = e => { ejSel = e.target.value; resetVals(); rLog(); };
   document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { rpe = +b.dataset.r; document.querySelectorAll("[data-r]").forEach(x => x.classList.toggle("on", x === b)); });
   $("#commit").onclick = commit; $("#fin").onclick = finalizar; rRecap();
